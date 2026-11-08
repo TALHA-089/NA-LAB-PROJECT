@@ -12,3 +12,4 @@ def difference_table(y):
         prev = table[-1]
         table.append(prev[1:] - prev[:-1])
     return table
+

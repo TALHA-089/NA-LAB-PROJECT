@@ -12,3 +12,4 @@ Rules:
 - The report needs: method, derivation, results table, plots, error discussion, conclusion.
 
 Deadlines: proposal Nov 10, 2026. Final evaluation and viva Dec 15, 2026.
+
