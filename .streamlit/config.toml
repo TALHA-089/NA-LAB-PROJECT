@@ -1,0 +1,29 @@
+# Population Interpolation Studio theme (no external fonts, icons or stylesheets).
+[theme]
+base = "light"
+primaryColor = "#4f46e5"
+backgroundColor = "#f7f8fc"
+secondaryBackgroundColor = "#eef0f8"
+textColor = "#1b2140"
+linkColor = "#4338ca"
+borderColor = "#dde1ee"
+font = "sans-serif"
+codeFont = "monospace"
+baseRadius = "0.6rem"
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#eef0f8"
+chartCategoricalColors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+
+[theme.sidebar]
+backgroundColor = "#0f1b3d"
+secondaryBackgroundColor = "#1a2a57"
+textColor = "#e4e8f7"
+primaryColor = "#a5b4fc"
+borderColor = "#24366b"
+
+[client]
+toolbarMode = "viewer"
+showErrorDetails = "none"
+
+[browser]
+gatherUsageStats = false

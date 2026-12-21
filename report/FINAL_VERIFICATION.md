@@ -2,6 +2,68 @@
 
 Prepared 15 December 2026 for the viva on 17 December 2026. No git commit was made.
 
+# Revision 3: 21 December 2026 (interactive application)
+
+This section records the addition of the **Population Interpolation Studio** user interface.
+It supersedes the earlier sections only where they state the test count, the page count of
+the report or the file list. Revisions 2 and 1 below are kept unchanged for traceability.
+
+## U1. Starting point
+
+| Item | Status |
+|---|---|
+| GitHub `TALHA-089/NA-LAB-PROJECT`, branch `main` | latest commit `fa55fd1` ("Initial commit"); a fresh clone had a clean working tree |
+| Mac repository | `.git/refs/heads/main` = `fa55fd1`, same as `origin/main` (checked from the `.git` files) |
+| Tests before any change | `python -m pytest -q` -> `41 passed` (Python 3.13.18, pinned requirements) |
+| Branch | all work is on `feature/streamlit-ui`, created from `fa55fd1`. **Nothing was committed or pushed** |
+
+## U2. What was added or changed
+
+| Area | Files |
+|---|---|
+| Application entry point and theme | `app.py`, `.streamlit/config.toml` |
+| Eight pages | `pages/1_Dashboard.py` ... `pages/8_Reports_and_About.py` |
+| UI layer (no numerical code) | `ui/paths.py`, `ui/services.py` (input checks, calls into `src/`), `ui/components.py`, `ui/charts.py` |
+| Tests | `tests/test_ui_services.py` (78 tests), `tests/test_ui_app.py` (30 tests, Streamlit `AppTest`) |
+| Dependencies | `requirements.txt`: `streamlit==1.68.0` and its dependencies added with exact pins; every existing pin unchanged |
+| Documentation | `README.md` ("Launch the Interactive Application"), `report/report_template.md` (Section 9.1, test counts, Appendix B), `report/figures/ui_dashboard.png`, `report/figures/ui_calculator.png` (genuine screenshots), rebuilt `report/Project_Report.md` and `.pdf` |
+
+No file in `src/`, `data/`, `results/` or the original `tests/` was modified. No numerical
+algorithm was changed and no bug was found in the backend.
+
+## U3. Verification
+
+```
+$ python -m pytest -q          # fresh virtual environment, pip install -r requirements.txt
+149 passed                      # 41 original + 108 UI tests
+```
+
+* Fresh install: a new virtual environment installed `requirements.txt` without conflicts;
+  `pip freeze` equals `requirements.txt` (Python 3.13.18, Linux).
+* Unchanged numerical results: `python -m src.run_all` and `python -m src.report_tables` were
+  rerun in a copy of the branch; all 13 CSV files in `results/` and `report/generated_tables.md`
+  are byte-identical to the committed versions. (The PNG figures differ only at the byte level
+  when re-rendered on another machine, as before.)
+* UI values equal backend values: the tests compare every calculator output with direct calls
+  to `newton_local`, `newton_forward`, `newton_backward`, `spline_estimate` and `fit_exponential`
+  for all degrees 1-7 and all valid windows, and the extrapolation page with
+  `results/extrapolation_results.csv` (exact match). Example: local cubic, April 1, 1985 ->
+  237,041,704 persons, equal to `results/annual_estimates.csv`.
+* Server launch: `python -m streamlit run app.py` started (HTTP 200, health check `ok`), and all
+  eight pages were opened in Chrome and checked visually; the server log showed no errors.
+* Error handling checked by tests: invalid year, degree, window and reference date; missing
+  `results/` and `report/` files (pages show a notice instead of failing); regeneration needs the
+  confirmation box before `src.run_all.main()` is called.
+* Report: rebuilt with the new Section 9.1 and two screenshots; now 21 pages, no blank pages.
+
+## U4. Launch
+
+```
+source .venv/bin/activate
+pip install -r requirements.txt     # once, adds Streamlit
+python -m streamlit run app.py      # opens http://localhost:8501 ; stop with Ctrl+C
+```
+
 # Revision 2: 21 December 2026 (final micro-revision)
 
 This section supersedes the earlier sections where they differ. The earlier record of the

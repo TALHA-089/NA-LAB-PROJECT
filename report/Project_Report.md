@@ -199,15 +199,57 @@ matter when comparing them with our estimates:
 
 NumPy and SciPy are used for array handling, for the spline, and inside the tests to
 cross-check the hand-written code (`numpy.diff`, `numpy.polyfit`). The test suite
-(`python -m pytest`) has 41 tests: exact reproduction of polynomials of degree 1, 2 and
+(`python -m pytest`) has 41 tests for the numerical code: exact reproduction of polynomials of degree 1, 2 and
 3 by every window, forward/backward agreement for every window and degree, agreement
 with `numpy.polyfit`, rejection of unequal spacing and invalid windows, the data files,
-and the structure of every experiment's output.
+and the structure of every experiment's output. A further 108 tests cover the interactive
+application of Section 9.1, giving 149 tests in total.
 
 **Choosing the window.** For a degree-$m$ estimate at $x$, `newton_local` uses the $m+1$
 consecutive censuses centred on the decade that contains $x$, shifted inwards at the ends
 of the table. Points in the first half of the table use the forward formula; points in the
 second half, and all projections, use the backward formula, as the proposal describes.
+
+## 9.1 Interactive application (Population Interpolation Studio)
+
+After the numerical project was complete, a browser-based interface was added as an
+application-level enhancement; the proposal did not require a GUI. It is written with
+Streamlit and runs on the user's own computer (`python -m streamlit run app.py` starts a
+local server that opens in the browser), with no database, cloud service or internet
+connection.
+
+**Architecture.** `app.py` defines the navigation and theme; each of the eight pages in
+`pages/` (Dashboard, Interpolation Calculator, Difference Table, Method Comparison,
+Extrapolation, Validation Results, Visualizations, Reports & About) is a short script.
+A thin layer `ui/services.py` validates user input and calls the existing functions
+(`newton_local`, `newton_forward`, `newton_backward`, `spline_estimate`, `fit_exponential`,
+`difference_table_frame`, `extrapolation_study`, `coarse_grid_local_summaries`); no
+interpolation formula is re-implemented in the interface. Paths are resolved from the
+project folder, so the app works from any working directory.
+
+**Functionality.** In the calculator the user chooses a year from 1950 to 2025, the
+reference date (April 1, $x = \text{year}$, or July 1, $x = \text{year} + 0.25$), one of six
+methods, a degree from 1 to 7 and, for the direct forward and backward formulas, the
+window. The result shows the estimate in persons, the formula, the window, $s$ or $t$, the
+finite differences used as coefficients, the next omitted term, and whether the value is
+an interpolation, an extrapolation (a warning is shown past April 1, 2020) or a census
+date. The actual census count and the official July 1 estimate are shown separately, and
+an error is computed only when the estimate is also for July 1. Other pages compare seven
+estimators at one date, show the full difference table, the 2021-2025 projections, the
+saved experiment tables (read from `results/`, never recomputed on viewing) and the four
+figures, with CSV, PNG and report downloads. A confirmed **Regenerate All Experiments**
+button runs `src.run_all.main()`.
+
+**Testing.** 108 additional tests check that every value shown equals the backend's
+output (all degrees and windows, the July 1 offset, the saved `results/` files), that
+invalid years, degrees, windows and missing result files give clear messages, and,
+using Streamlit's `AppTest`, that every page loads and that the calculator, warnings and
+downloads work. The 41 original tests are unchanged and all 13 result tables are
+byte-identical after rerunning `src.run_all`.
+
+![Population Interpolation Studio: dashboard with the dataset summary and an interactive overview chart.](figures/ui_dashboard.png)
+
+![Interpolation Calculator: local Newton cubic estimate for April 1, 1985, with the window, formula and the finite differences used.](figures/ui_calculator.png)
 
 # 10. Experimental methodology
 
@@ -767,13 +809,14 @@ while len(table[-1]) > 1:
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q                      # 41 tests
+python -m pytest -q                      # 149 tests (41 numerical + 108 UI)
 python -m src.build_official_estimates   # data/official_estimates.csv from data/raw/
 python -m src.demo_table                 # difference table
 python -m src.run_coarse_grid            # coarse-grid table and figure
 python -m src.run_all                    # all result tables and the four plots
 python -m src.report_tables              # tables for this report
 python -m src.build_report               # Project_Report.md and Project_Report.pdf
+python -m streamlit run app.py           # optional: the interactive application
 ```
 
 The PDF step needs `pandoc` and Google Chrome (or Chromium); everything else needs only
