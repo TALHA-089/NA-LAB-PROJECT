@@ -1,2 +1,77 @@
-year,population
-
+year,population,reference_date,universe,series,source_file
+1950,152271417,1950-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1951,154877889,1951-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1952,157552740,1952-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1953,160184192,1953-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1954,163025854,1954-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1955,165931202,1955-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1956,168903031,1956-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1957,171984130,1957-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1958,174881904,1958-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1959,177829628,1959-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1960,180671158,1960-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1961,183691481,1961-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1962,186537737,1962-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1963,189241798,1963-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1964,191888791,1964-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1965,194302963,1965-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1966,196560338,1966-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1967,198712056,1967-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1968,200706052,1968-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1969,202676946,1969-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1970,205052174,1970-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1971,207660677,1971-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1972,209896021,1972-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1973,211908788,1973-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1974,213853928,1974-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1975,215973199,1975-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1976,218035164,1976-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1977,220239425,1977-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1978,222584545,1978-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1979,225055487,1979-07-01,resident_plus_armed_forces_overseas,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1980,227224681,1980-07-01,resident,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1981,229465714,1981-07-01,resident,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1982,231664458,1982-07-01,resident,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1983,233791994,1983-07-01,resident,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1984,235824902,1984-07-01,resident,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1985,237923795,1985-07-01,resident,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1986,240132887,1986-07-01,resident,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1987,242288918,1987-07-01,resident,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1988,244498982,1988-07-01,resident,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1989,246819230,1989-07-01,resident,Historical National Population Estimates (rev. 2000-06-28),raw/popclockest.txt
+1990,249622814,1990-07-01,resident,Intercensal estimates 1990-2000 (US-EST90INT-07),raw/us-est90int-07.csv
+1991,252980941,1991-07-01,resident,Intercensal estimates 1990-2000 (US-EST90INT-07),raw/us-est90int-07.csv
+1992,256514224,1992-07-01,resident,Intercensal estimates 1990-2000 (US-EST90INT-07),raw/us-est90int-07.csv
+1993,259918588,1993-07-01,resident,Intercensal estimates 1990-2000 (US-EST90INT-07),raw/us-est90int-07.csv
+1994,263125821,1994-07-01,resident,Intercensal estimates 1990-2000 (US-EST90INT-07),raw/us-est90int-07.csv
+1995,266278393,1995-07-01,resident,Intercensal estimates 1990-2000 (US-EST90INT-07),raw/us-est90int-07.csv
+1996,269394284,1996-07-01,resident,Intercensal estimates 1990-2000 (US-EST90INT-07),raw/us-est90int-07.csv
+1997,272646925,1997-07-01,resident,Intercensal estimates 1990-2000 (US-EST90INT-07),raw/us-est90int-07.csv
+1998,275854104,1998-07-01,resident,Intercensal estimates 1990-2000 (US-EST90INT-07),raw/us-est90int-07.csv
+1999,279040168,1999-07-01,resident,Intercensal estimates 1990-2000 (US-EST90INT-07),raw/us-est90int-07.csv
+2000,282162411,2000-07-01,resident,Intercensal estimates 2000-2010 (US-EST00INT-TOT),raw/us-est00int-tot.csv
+2001,284968955,2001-07-01,resident,Intercensal estimates 2000-2010 (US-EST00INT-TOT),raw/us-est00int-tot.csv
+2002,287625193,2002-07-01,resident,Intercensal estimates 2000-2010 (US-EST00INT-TOT),raw/us-est00int-tot.csv
+2003,290107933,2003-07-01,resident,Intercensal estimates 2000-2010 (US-EST00INT-TOT),raw/us-est00int-tot.csv
+2004,292805298,2004-07-01,resident,Intercensal estimates 2000-2010 (US-EST00INT-TOT),raw/us-est00int-tot.csv
+2005,295516599,2005-07-01,resident,Intercensal estimates 2000-2010 (US-EST00INT-TOT),raw/us-est00int-tot.csv
+2006,298379912,2006-07-01,resident,Intercensal estimates 2000-2010 (US-EST00INT-TOT),raw/us-est00int-tot.csv
+2007,301231207,2007-07-01,resident,Intercensal estimates 2000-2010 (US-EST00INT-TOT),raw/us-est00int-tot.csv
+2008,304093966,2008-07-01,resident,Intercensal estimates 2000-2010 (US-EST00INT-TOT),raw/us-est00int-tot.csv
+2009,306771529,2009-07-01,resident,Intercensal estimates 2000-2010 (US-EST00INT-TOT),raw/us-est00int-tot.csv
+2010,309378227,2010-07-01,resident,Intercensal estimates 2010-2020 (NST-EST2020INT-POP),raw/nst-est2020int-pop.xlsx
+2011,311839461,2011-07-01,resident,Intercensal estimates 2010-2020 (NST-EST2020INT-POP),raw/nst-est2020int-pop.xlsx
+2012,314339099,2012-07-01,resident,Intercensal estimates 2010-2020 (NST-EST2020INT-POP),raw/nst-est2020int-pop.xlsx
+2013,316726282,2013-07-01,resident,Intercensal estimates 2010-2020 (NST-EST2020INT-POP),raw/nst-est2020int-pop.xlsx
+2014,319257560,2014-07-01,resident,Intercensal estimates 2010-2020 (NST-EST2020INT-POP),raw/nst-est2020int-pop.xlsx
+2015,321815121,2015-07-01,resident,Intercensal estimates 2010-2020 (NST-EST2020INT-POP),raw/nst-est2020int-pop.xlsx
+2016,324353340,2016-07-01,resident,Intercensal estimates 2010-2020 (NST-EST2020INT-POP),raw/nst-est2020int-pop.xlsx
+2017,326608609,2017-07-01,resident,Intercensal estimates 2010-2020 (NST-EST2020INT-POP),raw/nst-est2020int-pop.xlsx
+2018,328529577,2018-07-01,resident,Intercensal estimates 2010-2020 (NST-EST2020INT-POP),raw/nst-est2020int-pop.xlsx
+2019,330226227,2019-07-01,resident,Intercensal estimates 2010-2020 (NST-EST2020INT-POP),raw/nst-est2020int-pop.xlsx
+2020,331578104,2020-07-01,resident,Vintage 2025 postcensal estimates (NA-EST2025-POP),raw/NA-EST2025-POP.xlsx
+2021,332100166,2021-07-01,resident,Vintage 2025 postcensal estimates (NA-EST2025-POP),raw/NA-EST2025-POP.xlsx
+2022,333996304,2022-07-01,resident,Vintage 2025 postcensal estimates (NA-EST2025-POP),raw/NA-EST2025-POP.xlsx
+2023,336755052,2023-07-01,resident,Vintage 2025 postcensal estimates (NA-EST2025-POP),raw/NA-EST2025-POP.xlsx
+2024,340003797,2024-07-01,resident,Vintage 2025 postcensal estimates (NA-EST2025-POP),raw/NA-EST2025-POP.xlsx
+2025,341784857,2025-07-01,resident,Vintage 2025 postcensal estimates (NA-EST2025-POP),raw/NA-EST2025-POP.xlsx

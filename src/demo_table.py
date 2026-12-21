@@ -1,26 +1,28 @@
-"""Print the finite difference table of the census counts.
+"""Print the finite difference table of the census counts and save it to results/.
 
 Run from the project root:  python -m src.demo_table
 """
-import numpy as np
+from pathlib import Path
+
 import pandas as pd
 
 from src.data_loader import load_census
-from src.differences import difference_table
+from src.differences import difference_table_frame
+
+RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
 
 
 def main():
     years, population = load_census()
-    table = difference_table(population)
-    columns = {"year": years.astype(int)}
-    for k, col in enumerate(table):
-        name = "population" if k == 0 else f"diff{k}"
-        padded = np.full(len(years), np.nan)
-        padded[: len(col)] = col
-        columns[name] = padded
+    df = difference_table_frame(years, population)
+    df["x"] = df["x"].astype(int)
+    df = df.rename(columns={"x": "year", "y": "population"})
+    RESULTS_DIR.mkdir(exist_ok=True)
+    df.to_csv(RESULTS_DIR / "difference_table.csv", index=False)
     pd.set_option("display.width", 250)
     pd.set_option("display.float_format", lambda v: f"{v:,.0f}")
-    print(pd.DataFrame(columns).to_string(index=False))
+    print(df.to_string(index=False, na_rep=""))
+    print("\nSaved results/difference_table.csv")
 
 
 if __name__ == "__main__":
