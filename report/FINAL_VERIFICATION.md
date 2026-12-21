@@ -2,6 +2,94 @@
 
 Prepared 15 December 2026 for the viva on 17 December 2026. No git commit was made.
 
+# Revision 2: 21 December 2026 (final micro-revision)
+
+This section supersedes the earlier sections where they differ. The earlier record of the
+15 December revision is kept below unchanged for traceability.
+
+## R1. Repository and Mac status (checked before editing)
+
+| Item | Status |
+|---|---|
+| Public GitHub branch | `TALHA-089/NA-LAB-PROJECT`, branch `main`, one commit `24ce9f0` ("Initial commit", 2026-12-21 20:09 +05:00); 58 tracked files |
+| GitHub vs the 15 Dec deliverable | all 58 files byte-identical to the files written to the Mac on 15 Dec |
+| Local Mac branch and commit | `.git/HEAD` = `refs/heads/main`; `refs/heads/main` = `24ce9f0dabf733f9aea865a7af177c6b0a2d3951` = `refs/remotes/origin/main` |
+| Local Mac working tree before this revision | no project file modified since the 15 Dec write (file modification times checked); the only file not on GitHub is `.DS_Store`, which `.gitignore` excludes. `git status` itself could not be run (the Mac-side shell was unavailable), so this was inferred from file times and hashes, not from git |
+| Files changed in this revision | listed in R2; they are uncommitted changes on top of `24ce9f0`. Nothing was committed or pushed |
+| Final PDF | `report/Project_Report.pdf` on the Mac is byte-identical to the PDF generated in this revision (checked after copying); it is **not** the same as the PDF on GitHub `main` until the team commits and pushes |
+
+## R2. Corrections in this revision
+
+| # | Issue | Fix | Files |
+|---|---|---|---|
+| 1 | Target-local coarse-grid summary weighted 1980 twice at degree 2 | kept the original summary, now labelled "Mean across valid window cases"; added a target-balanced summary (average over windows within each target year, then over target years), with counts of target years and window cases; explanation added to Section 11 | `src/experiments.py` (`coarse_grid_local_summaries`), `src/report_tables.py`, `tests/test_experiments_extra.py`, `report/report_template.md` |
+| 2 | Section 16 formula rendered as "x = $ year + 0.25" | now `$t = (x - 2020)/10$` with `$x = \text{year} + 0.25$` | `report/report_template.md` |
+| 3 | `official_comparison()` docstring called the official series independent | replaced with the external-but-not-fully-independent wording used in the report; algorithm unchanged | `src/experiments.py` |
+| 4 | Limitation 7 split across pages 17-18 ("day gap).") | list items kept together, headings kept with the following text; "18. Limitations" and all 8 items now on page 18; still 19 pages, no blank pages | `src/build_report.py` (CSS only) |
+| 5 | Test count in report | 40 -> 41 in Section 9 and Appendix B | `report/report_template.md` |
+
+Target-local coarse-grid MAPE (interpolation targets 1960, 1980, 2000), computed from the
+unrounded CSV values:
+
+| Degree | Window cases | Mean across window cases | Target-balanced (3 years) |
+|---|---|---|---|
+| 1 | 3 | 0.787% | 0.787% |
+| 2 | 4 | 0.864% | 0.960% |
+| 3 | 3 | 0.860% | 0.860% |
+
+They differ only at degree 2, where 1980 has two valid windows (0.094% and 1.060%). The
+2020 extrapolation results (2.207%, 3.851%, 5.824%) are unchanged and identical in both
+summaries.
+
+## R3. Clean environment with the pinned versions
+
+A new virtual environment was created and `pip install -r requirements.txt` installed
+exactly the pinned versions (`pip freeze` equals `requirements.txt`):
+Python 3.13.18, NumPy 2.5.4, SciPy 1.18.1, pandas 3.1.1, Matplotlib 3.11.2,
+openpyxl 3.1.5, pytest 9.2.0 (Linux, cloud workspace). PDF tools: pandoc 3.1.3, Chrome 158.
+
+```
+$ python -m pytest -q
+.........................................                                [100%]
+41 passed in 1.12s
+$ python -m src.build_official_estimates   -> Wrote 76 rows (identical to the committed file)
+$ python -m src.demo_table                 -> OK
+$ python -m src.run_coarse_grid            -> OK
+$ python -m src.run_all                    -> 13 CSV files, 5 figures
+$ python -m src.report_tables              -> report/generated_tables.md
+$ python -m src.build_report               -> report/Project_Report.md and .pdf (19 pages)
+```
+
+Every result CSV is byte-identical to the version on GitHub `main`; all five figures are
+pixel-identical. No numerical result changed.
+
+**Mac testing.** The team's own screenshot (21 Dec) shows `40 passed` on the Mac before
+this revision. This revision adds one test; the new 41-test suite has **not** been run on
+the Mac by Claude. Run `python -m pytest -q` there and expect `41 passed`.
+
+## R4. PDF inspection
+
+Pages 9, 10, 14, 15, 17, 18 and 19 were rendered and inspected: both coarse-grid summaries
+and their explanation appear on pages 9-10; the Section 16 formula renders as math on
+page 15; the limitations list is complete on page 18; references and appendices on
+pages 18-19. All four required figures are present.
+
+## R5. Status after this revision
+
+| Item | Status |
+|---|---|
+| Target-balanced summary, docstring, formula, pagination | Completed and verified |
+| 41 tests in a clean environment with the pinned versions | Completed and verified (cloud workspace) |
+| 41 tests on the Mac | Not completed by Claude (40 passed on the Mac before this revision, per the team's screenshot) |
+| Files copied to the Mac folder | Completed and verified (hash check after copying) |
+| Git commit and push | Not completed (left to the team on purpose) |
+| Viva preparation | No change needed: it does not quote the degree-2 summary |
+| Pakistan extension (optional) | Not completed (out of scope) |
+
+---
+
+# Earlier record: 15 December 2026
+
 ## 1. Where the project is and how it was synchronized
 
 | Item | Value |

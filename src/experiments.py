@@ -132,8 +132,11 @@ def _model_suite(years, population, degrees):
 def official_comparison(years, population, official, degrees=range(1, 8)):
     """Compare July 1 estimates for non-census years 1951-2019 with the official ones.
 
-    The official series is independent of the method: it comes from the Census
-    Bureau's components-of-change estimates, not from our eight counts.
+    The Census Bureau's annual estimates provide an external demographic reference
+    derived from population-change information. However, the intercensal series is
+    reconciled with decennial census benchmarks, so comparison is not completely
+    statistically independent of the census observations used in interpolation.
+    Every method is evaluated at July 1 (x = year + JULY_OFFSET).
     """
     years = np.asarray(years, dtype=float)
     population = np.asarray(population, dtype=float)
@@ -288,3 +291,26 @@ def coarse_grid_local_windows(years, population, step=2):
                 bwd = float(newton_backward(xs, ys, target, end=last, degree=degree))
                 record(target, true, degree, last - degree, "extrapolation", np.nan, bwd)
     return pd.DataFrame(rows)
+
+
+def coarse_grid_local_summaries(df):
+    """Two summaries of coarse_grid_local_windows() results.
+
+    window_cases: mean across valid window cases (each window counts once, so a
+        target with two valid windows, 1980 at degree 2, counts twice).
+    target_balanced: errors are first averaged over the windows of each target
+        year, then averaged over target years, so every held-out year has equal weight.
+    Both report the number of target years and of window cases.
+    """
+    window_cases = (df.groupby(["task", "degree"], as_index=False)
+                      .agg(target_years=("year", "nunique"), window_cases=("year", "size"),
+                           MAE=("abs_error", "mean"), MAPE_pct=("pct_error", "mean"),
+                           max_pct_error=("pct_error", "max")))
+    per_year = (df.groupby(["task", "degree", "year"], as_index=False)
+                  .agg(windows=("year", "size"), abs_error=("abs_error", "mean"),
+                       pct_error=("pct_error", "mean")))
+    target_balanced = (per_year.groupby(["task", "degree"], as_index=False)
+                         .agg(target_years=("year", "size"), window_cases=("windows", "sum"),
+                              MAE=("abs_error", "mean"), MAPE_pct=("pct_error", "mean"),
+                              max_pct_error=("pct_error", "max")))
+    return window_cases, target_balanced

@@ -193,7 +193,7 @@ matter when comparing them with our estimates:
 
 NumPy and SciPy are used for array handling, for the spline, and inside the tests to
 cross-check the hand-written code (`numpy.diff`, `numpy.polyfit`). The test suite
-(`python -m pytest`) has 40 tests: exact reproduction of polynomials of degree 1, 2 and
+(`python -m pytest`) has 41 tests: exact reproduction of polynomials of degree 1, 2 and
 3 by every window, forward/backward agreement for every window and degree, agreement
 with `numpy.polyfit`, rejection of unequal spacing and invalid windows, the data files,
 and the structure of every experiment's output.
@@ -282,9 +282,26 @@ backward formula anchored at 2010 with the last 2, 3 and 4 kept nodes.
 
 {{TABLE: Coarse grid local windows}}
 
-Summary (MAPE in %):
+Two summaries are given (MAPE and maximum in %). The first is the **mean across valid
+window cases**: every window counts once, so 1980 at degree 2, which has two valid
+windows, contributes two of the four degree-2 cases. The second is **target-balanced**:
+for each held-out year the errors are first averaged over its windows, then averaged
+over the years, so 1960, 1980 and 2000 carry equal weight.
+
+Mean across valid window cases:
 
 {{TABLE: Coarse grid local windows summary}}
+
+Target-balanced (each held-out year has equal weight):
+
+{{TABLE: Coarse grid local windows target-balanced summary}}
+
+The two summaries differ only for degree 2. In the window-case mean, 1980 enters twice
+(0.094% and 1.060%), so it has two of the four votes; because 1980 is estimated better
+than 2000 (1.603%), this pulls the average down to 0.864%. In the target-balanced mean,
+1980 enters once at the average of its two windows (0.577%), giving 0.960%. For
+degrees 1 and 3, and for the 2020 extrapolation, each target has exactly one window, so
+the two summaries are identical.
 
 How window placement affects accuracy:
 
@@ -435,7 +452,7 @@ error does.
 # 16. Extrapolation beyond 2020
 
 The backward formula anchored at 2020 projects July 1 of 2021, 2023 and 2025
-($t = (x - 2020)/10$ with $x = $ year $+ 0.25$) for degrees 1 to 7. Every result is kept
+($t = (x - 2020)/10$ with $x = \text{year} + 0.25$) for degrees 1 to 7. Every result is kept
 as computed:
 
 {{TABLE: Extrapolation}}
@@ -594,7 +611,7 @@ while len(table[-1]) > 1:
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q                      # 40 tests
+python -m pytest -q                      # 41 tests
 python -m src.build_official_estimates   # data/official_estimates.csv from data/raw/
 python -m src.demo_table                 # difference table
 python -m src.run_coarse_grid            # coarse-grid table and figure

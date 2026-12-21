@@ -64,3 +64,25 @@ def test_local_window_coarse_grid(data):
     assert windows[(2020, 1)] == ["1990-2010"]
     assert set(df.loc[df["year"] == 2020, "task"]) == {"extrapolation"}
     assert not df.loc[df["year"] == 2020, "target_inside_window"].any()
+
+
+def test_local_window_summaries_weighting(data):
+    from src.experiments import coarse_grid_local_summaries, coarse_grid_local_windows
+    years, pop, _ = data
+    df = coarse_grid_local_windows(years, pop)
+    cases, balanced = coarse_grid_local_summaries(df)
+    key = lambda t, d: (t["task"] == "interpolation") & (t["degree"] == d)
+    assert cases.loc[key(cases, 2), "window_cases"].item() == 4
+    assert balanced.loc[key(balanced, 2), "target_years"].item() == 3
+    assert balanced.loc[key(balanced, 2), "window_cases"].item() == 4
+    # 1980 counts once: average its two windows first, then average the three years
+    d2 = df[(df["task"] == "interpolation") & (df["degree"] == 2)]
+    expected = d2.groupby("year")["pct_error"].mean().mean()
+    assert balanced.loc[key(balanced, 2), "MAPE_pct"].item() == pytest.approx(expected)
+    # with one window per year the two summaries agree; 2020 is unchanged
+    for d in (1, 3):
+        assert balanced.loc[key(balanced, d), "MAPE_pct"].item() == pytest.approx(
+            cases.loc[key(cases, d), "MAPE_pct"].item())
+    ext_b = balanced[balanced["task"] == "extrapolation"]["MAPE_pct"].to_numpy()
+    ext_c = cases[cases["task"] == "extrapolation"]["MAPE_pct"].to_numpy()
+    assert np.allclose(ext_b, ext_c)

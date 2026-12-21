@@ -8,6 +8,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from src.experiments import coarse_grid_local_summaries
+
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "results"
 
@@ -66,13 +68,15 @@ def main():
                            "Signed error": lw["error"].map(persons),
                            "Abs % error": lw["pct_error"].map(pct)})
     out += ["## Coarse grid local windows", md(lw_tab)]
-    lws = (lw.groupby(["task", "degree"], as_index=False)
-             .agg(n=("pct_error", "size"), MAE=("abs_error", "mean"),
-                  MAPE_pct=("pct_error", "mean"), max_pct_error=("pct_error", "max")))
-    lws["MAE"] = lws["MAE"].map(persons)
-    lws["MAPE_pct"] = lws["MAPE_pct"].map(pct)
-    lws["max_pct_error"] = lws["max_pct_error"].map(pct)
-    out += ["## Coarse grid local windows summary", md(lws)]
+    window_cases, target_balanced = coarse_grid_local_summaries(lw)
+    for title, summary in (("Coarse grid local windows summary", window_cases),
+                           ("Coarse grid local windows target-balanced summary",
+                            target_balanced)):
+        summary = summary.copy()
+        summary["MAE"] = summary["MAE"].map(persons)
+        summary["MAPE_pct"] = summary["MAPE_pct"].map(pct)
+        summary["max_pct_error"] = summary["max_pct_error"].map(pct)
+        out += [f"## {title}", md(summary)]
     o = pd.read_csv(RES / "coarse_grid_other_methods.csv")
     o = pd.DataFrame({"Held-out year": o["year"], "Task": o["task"], "Method": o["method"],
                       "Estimate": o["estimate"].map(persons), "Abs % error": o["pct_error"].map(pct)})

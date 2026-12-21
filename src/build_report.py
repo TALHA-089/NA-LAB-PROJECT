@@ -31,6 +31,10 @@ figure { page-break-inside: avoid; margin: 1em 0; }
 figcaption { font-size: 0.9em; text-align: center; color: #333; }
 pre { background: #f4f4f4; padding: 0.6em; font-size: 8.5pt; page-break-inside: avoid; }
 code { font-size: 0.92em; }
+li { page-break-inside: avoid; break-inside: avoid; }
+h1, h2, h3 { page-break-after: avoid; break-after: avoid; }
+h1 + ol, h1 + ul { page-break-before: avoid; break-before: avoid; }
+p, figure, table { orphans: 3; widows: 3; }
 @page { size: A4; margin: 18mm 16mm; }
 """
 

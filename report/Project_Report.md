@@ -199,7 +199,7 @@ matter when comparing them with our estimates:
 
 NumPy and SciPy are used for array handling, for the spline, and inside the tests to
 cross-check the hand-written code (`numpy.diff`, `numpy.polyfit`). The test suite
-(`python -m pytest`) has 40 tests: exact reproduction of polynomials of degree 1, 2 and
+(`python -m pytest`) has 41 tests: exact reproduction of polynomials of degree 1, 2 and
 3 by every window, forward/backward agreement for every window and degree, agreement
 with `numpy.polyfit`, rejection of unequal spacing and invalid windows, the data files,
 and the structure of every experiment's output.
@@ -351,16 +351,40 @@ backward formula anchored at 2010 with the last 2, 3 and 4 kept nodes.
 | 2020 | extrapolation | 2 | 1970-2010 | no |  | 344,215,015 | 331,449,281 | 12,765,734 | 3.851 |
 | 2020 | extrapolation | 3 | 1950-2010 | no |  | 350,754,358 | 331,449,281 | 19,305,077 | 5.824 |
 
-Summary (MAPE in %):
+Two summaries are given (MAPE and maximum in %). The first is the **mean across valid
+window cases**: every window counts once, so 1980 at degree 2, which has two valid
+windows, contributes two of the four degree-2 cases. The second is **target-balanced**:
+for each held-out year the errors are first averaged over its windows, then averaged
+over the years, so 1960, 1980 and 2000 carry equal weight.
 
-| task | degree | n | MAE | MAPE_pct | max_pct_error |
-|---|---|---|---|---|---|
-| extrapolation | 1 | 1 | 7,314,090 | 2.207 | 2.207 |
-| extrapolation | 2 | 1 | 12,765,734 | 3.851 | 3.851 |
-| extrapolation | 3 | 1 | 19,305,077 | 5.824 | 5.824 |
-| interpolation | 1 | 3 | 1,777,806 | 0.787 | 1.146 |
-| interpolation | 2 | 4 | 2,095,736 | 0.864 | 1.603 |
-| interpolation | 3 | 3 | 2,321,871 | 0.860 | 2.068 |
+Mean across valid window cases:
+
+| task | degree | target_years | window_cases | MAE | MAPE_pct | max_pct_error |
+|---|---|---|---|---|---|---|
+| extrapolation | 1 | 1 | 1 | 7,314,090 | 2.207 | 2.207 |
+| extrapolation | 2 | 1 | 1 | 12,765,734 | 3.851 | 3.851 |
+| extrapolation | 3 | 1 | 1 | 19,305,077 | 5.824 | 5.824 |
+| interpolation | 1 | 3 | 3 | 1,777,806 | 0.787 | 1.146 |
+| interpolation | 2 | 3 | 4 | 2,095,736 | 0.864 | 1.603 |
+| interpolation | 3 | 3 | 3 | 2,321,871 | 0.860 | 2.068 |
+
+Target-balanced (each held-out year has equal weight):
+
+| task | degree | target_years | window_cases | MAE | MAPE_pct | max_pct_error |
+|---|---|---|---|---|---|---|
+| extrapolation | 1 | 1 | 1 | 7,314,090 | 2.207 | 2.207 |
+| extrapolation | 2 | 1 | 1 | 12,765,734 | 3.851 | 3.851 |
+| extrapolation | 3 | 1 | 1 | 19,305,077 | 5.824 | 5.824 |
+| interpolation | 1 | 3 | 3 | 1,777,806 | 0.787 | 1.146 |
+| interpolation | 2 | 3 | 4 | 2,358,358 | 0.960 | 1.603 |
+| interpolation | 3 | 3 | 3 | 2,321,871 | 0.860 | 2.068 |
+
+The two summaries differ only for degree 2. In the window-case mean, 1980 enters twice
+(0.094% and 1.060%), so it has two of the four votes; because 1980 is estimated better
+than 2000 (1.603%), this pulls the average down to 0.864%. In the target-balanced mean,
+1980 enters once at the average of its two windows (0.577%), giving 0.960%. For
+degrees 1 and 3, and for the 2020 extrapolation, each target has exactly one window, so
+the two summaries are identical.
 
 How window placement affects accuracy:
 
@@ -553,7 +577,7 @@ error does.
 # 16. Extrapolation beyond 2020
 
 The backward formula anchored at 2020 projects July 1 of 2021, 2023 and 2025
-($t = (x - 2020)/10$ with $x = $ year $+ 0.25$) for degrees 1 to 7. Every result is kept
+($t = (x - 2020)/10$ with $x = \text{year} + 0.25$) for degrees 1 to 7. Every result is kept
 as computed:
 
 | July 1 of | t | Method | Estimate | Official (V2025) | Signed error | Abs % error | Next omitted term |
@@ -743,7 +767,7 @@ while len(table[-1]) > 1:
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q                      # 40 tests
+python -m pytest -q                      # 41 tests
 python -m src.build_official_estimates   # data/official_estimates.csv from data/raw/
 python -m src.demo_table                 # difference table
 python -m src.run_coarse_grid            # coarse-grid table and figure

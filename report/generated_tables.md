@@ -92,14 +92,25 @@
 
 ## Coarse grid local windows summary
 
-| task | degree | n | MAE | MAPE_pct | max_pct_error |
-|---|---|---|---|---|---|
-| extrapolation | 1 | 1 | 7,314,090 | 2.207 | 2.207 |
-| extrapolation | 2 | 1 | 12,765,734 | 3.851 | 3.851 |
-| extrapolation | 3 | 1 | 19,305,077 | 5.824 | 5.824 |
-| interpolation | 1 | 3 | 1,777,806 | 0.787 | 1.146 |
-| interpolation | 2 | 4 | 2,095,736 | 0.864 | 1.603 |
-| interpolation | 3 | 3 | 2,321,871 | 0.860 | 2.068 |
+| task | degree | target_years | window_cases | MAE | MAPE_pct | max_pct_error |
+|---|---|---|---|---|---|---|
+| extrapolation | 1 | 1 | 1 | 7,314,090 | 2.207 | 2.207 |
+| extrapolation | 2 | 1 | 1 | 12,765,734 | 3.851 | 3.851 |
+| extrapolation | 3 | 1 | 1 | 19,305,077 | 5.824 | 5.824 |
+| interpolation | 1 | 3 | 3 | 1,777,806 | 0.787 | 1.146 |
+| interpolation | 2 | 3 | 4 | 2,095,736 | 0.864 | 1.603 |
+| interpolation | 3 | 3 | 3 | 2,321,871 | 0.860 | 2.068 |
+
+## Coarse grid local windows target-balanced summary
+
+| task | degree | target_years | window_cases | MAE | MAPE_pct | max_pct_error |
+|---|---|---|---|---|---|---|
+| extrapolation | 1 | 1 | 1 | 7,314,090 | 2.207 | 2.207 |
+| extrapolation | 2 | 1 | 1 | 12,765,734 | 3.851 | 3.851 |
+| extrapolation | 3 | 1 | 1 | 19,305,077 | 5.824 | 5.824 |
+| interpolation | 1 | 3 | 3 | 1,777,806 | 0.787 | 1.146 |
+| interpolation | 2 | 3 | 4 | 2,358,358 | 0.960 | 1.603 |
+| interpolation | 3 | 3 | 3 | 2,321,871 | 0.860 | 2.068 |
 
 ## Coarse grid other methods
 
